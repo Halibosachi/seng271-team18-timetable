@@ -1,0 +1,3 @@
+constraintType, courseId, additionalInfo
+FIXED_TIME, SENG271, Monday 09:00
+SPECIFIC_ROOM, SENG301, B202

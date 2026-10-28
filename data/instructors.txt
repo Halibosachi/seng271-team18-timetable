@@ -1,0 +1,4 @@
+instructorId, instructorName, unavailableDays
+INS01, John Doe, Monday
+INS02, Jane Smith, Friday
+INS03, Alan Turing, Wednesday

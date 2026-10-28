@@ -1,0 +1,5 @@
+courseId, courseName, yearGroup, instructorId, expectedStudents, requiredRoomType, theoryHours, labHours
+SENG271, Software Project I, 2, INS01, 60, Laboratory, 3, 2
+SENG201, Data Structures, 2, INS02, 55, Classroom, 3, 2
+SENG301, Operating Systems, 3, INS01, 45, Laboratory, 3, 2
+SENG101, Programming I, 1, INS03, 80, Laboratory, 3, 2
