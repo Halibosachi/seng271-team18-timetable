@@ -22,4 +22,27 @@ public class Session {
     public boolean isScheduled() {
         return assignedSlot != null && assignedRoom != null;
     }
+
+    public void assign(TimeSlot slot, Room room) {
+        assignedSlot = slot;
+        assignedRoom = room;
+    }
+
+    public void unassign() {
+        assignedSlot = null;
+        assignedRoom = null;
+    }
+
+    public boolean hasFixedTime() {
+        return  fixedSlot != null;
+    }
+
+    public boolean hasSpecificRoom() {
+        return  requiredRoomId != null && !requiredRoomId.isEmpty();
+    }
+
+    public void setUnscheduledInfo(String reason, String type){
+        unscheduledReason = reason;
+        problemType = type;
+    }
 }
