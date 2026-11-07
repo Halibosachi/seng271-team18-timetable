@@ -26,6 +26,8 @@ public class Session {
     public void assign(TimeSlot slot, Room room) {
         assignedSlot = slot;
         assignedRoom = room;
+        unscheduledReason = null;
+        problemType = null;
     }
 
     public void unassign() {
@@ -44,5 +46,53 @@ public class Session {
     public void setUnscheduledInfo(String reason, String type){
         unscheduledReason = reason;
         problemType = type;
+    }
+
+    public String getSessionId(){
+        return sessionId;
+    }
+
+    public Course getCourse(){
+        return course;
+    }
+
+    public String getKind(){
+        return kind;
+    }
+
+    public TimeSlot getAssignedSlot(){
+        return assignedSlot;
+    }
+
+    public int getDurationHours(){
+        return durationHours;
+    }
+
+    public Room getAssignedRoom(){
+        return assignedRoom;
+    }
+
+    public TimeSlot getFixedSlot(){
+        return fixedSlot;
+    }
+
+    public String getRequiredRoomId(){
+        return requiredRoomId;
+    }
+
+    public String getUnscheduledReason(){
+        return unscheduledReason;
+    }
+
+    public String getProblemType(){
+        return problemType;
+    }
+
+    public void setFixedSlot(TimeSlot slot) {
+        fixedSlot = slot;
+    }
+
+    public void setRequiredRoomId(String roomId) {
+        requiredRoomId = roomId;
     }
 }
