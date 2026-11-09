@@ -84,7 +84,7 @@ output/              Generated timetables and reports
 
 | Version | Tag | Date | Summary |
 |---|---|---|---|
-| Code v1 | `code-v1` (pending release) | Pending | Initial Java class skeleton, domain models, and runnable console menu |
+| Code v1 | `code-v1` | 09.11.2026 | Initial Java class skeleton, domain models, and runnable console menu |
 
 The version table will be updated as new code versions are released.
 
