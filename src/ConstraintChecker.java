@@ -33,14 +33,21 @@ public class ConstraintChecker {
 
     // HC-05: Room capacity
     public boolean checkRoomCapacity(Session session, Room room) {
-        // TODO: Implement in Code v3
+        if (session.getCourse().getStudentCount() > room.getCapacity()) {
+            return false;
+        }
         return true;
     }
 
     // HC-06: Room type
     public boolean checkRoomType(Session session, Room room) {
-        // TODO: Implement in Code v3
-        return true;
+        if ("LAB".equalsIgnoreCase(session.getKind())) {
+            return "Laboratory".equalsIgnoreCase(room.getType()) || "LAB".equalsIgnoreCase(room.getType());
+        } else if ("THEORY".equalsIgnoreCase(session.getKind())) {
+            return "Classroom".equalsIgnoreCase(room.getType()) || "THEORY".equalsIgnoreCase(room.getType());
+        } else {
+            return false;
+        }
     }
 
     // HC-07: Instructor availability
