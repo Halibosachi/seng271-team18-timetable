@@ -27,8 +27,11 @@ public class ConstraintChecker {
 
     // HC-04: Working hours
     public boolean checkWorkingHours(TimeSlot slot) {
-        // TODO: Implement in Code v3
-        return true;
+        return  slot.isWithinWorkingHours() && (slot.getDay().equalsIgnoreCase("Monday") 
+                                             || slot.getDay().equalsIgnoreCase("Tuesday")
+                                             || slot.getDay().equalsIgnoreCase("Wednesday")
+                                             || slot.getDay().equalsIgnoreCase("Thursday")
+                                             || slot.getDay().equalsIgnoreCase("Friday"));
     }
 
     // HC-05: Room capacity
@@ -52,20 +55,24 @@ public class ConstraintChecker {
 
     // HC-07: Instructor availability
     public boolean checkInstructorAvailability(Session session, TimeSlot slot) {
-        // TODO: Implement in Code v3
-        return true;
+        return session.getCourse().getInstructor().isAvailable(slot);
     }
 
     // HC-08: Fixed-time requirement
     public boolean checkFixedTime(Session session, TimeSlot slot) {
-        // TODO: Implement in Code v3
-        return true;
+        if (!session.hasFixedTime()) {
+            return true;
+        }
+
+        return session.getFixedSlot().getDay().equalsIgnoreCase(slot.getDay()) 
+            && session.getFixedSlot().getStartHour() == slot.getStartHour() 
+            && session.getFixedSlot().getDuration() == slot.getDuration();
+
     }
 
     // HC-09: Room availability
-    public boolean checkRoomAvailability(Room room, TimeSlot slot) {
-        // TODO: Implement in Code v3
-        return true;
+    public boolean checkRoomAvailability(Room room, TimeSlot slot) {   
+        return room.isAvailable(slot);
     }
     
 }
