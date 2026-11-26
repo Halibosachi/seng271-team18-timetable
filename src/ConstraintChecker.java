@@ -3,25 +3,68 @@ import model.*;
 public class ConstraintChecker {
     
     public boolean checkAllHardConstraints(Session session, TimeSlot slot, Room room, Timetable timetable) {
-        // TODO: Implement in Code v3
-        return true;
+        return checkInstructorConflict(session, slot,  timetable) 
+            && checkRoomConflict(session, slot, room, timetable)
+            && checkYearGroupConflict(session, slot, timetable)
+            && checkWorkingHours(slot)
+            && checkRoomCapacity(session, room)
+            && checkRoomType(session, room)
+            && checkInstructorAvailability(session, slot)
+            && checkFixedTime(session, slot)
+            && checkRoomAvailability(room, slot);
     }
 
     // HC-01: Instructor conflict
     public boolean checkInstructorConflict(Session session, TimeSlot slot, Timetable timetable) {
-        // TODO: Implement in Code v3
+        for(Session existing : timetable.getScheduledSessions()) {
+            if (existing == session) {
+                continue;
+            }
+
+            boolean sameInstructor = session.getCourse().getInstructor().getId().equals(existing.getCourse().getInstructor().getId());
+            boolean timeOverlap = existing.getAssignedSlot().overlapsWith(slot);
+
+            if (sameInstructor && timeOverlap) {
+                return false;
+            }
+            
+        }
         return true;
     }
 
     // HC-02: Room conflict
     public boolean checkRoomConflict(Session session, TimeSlot slot, Room room, Timetable timetable) {
-        // TODO: Implement in Code v3
+        for(Session existing : timetable.getScheduledSessions()) {
+            if (existing == session) {
+                continue;
+            }
+
+            boolean sameRoom = room.getId().equals(existing.getAssignedRoom().getId());
+            boolean timeOverlap = existing.getAssignedSlot().overlapsWith(slot);
+
+            if (sameRoom && timeOverlap) {
+                return false;
+            }
+            
+        }
         return true;
     }
 
     // HC-03: Year-group conflict
     public boolean checkYearGroupConflict(Session session, TimeSlot slot, Timetable timetable) {
-        // TODO: Implement in Code v3
+        for(Session existing : timetable.getScheduledSessions()) {
+            if (existing == session) {
+                continue;
+            }
+
+            boolean sameYear = session.getCourse().getYearGroup() == existing.getCourse().getYearGroup();
+            boolean timeOverlap = existing.getAssignedSlot().overlapsWith(slot);
+
+            if (sameYear && timeOverlap) {
+                return false;
+            }
+            
+        }
         return true;
     }
 
