@@ -16,7 +16,11 @@ public class Timetable {
 
     public void addScheduledSession(Session session) {
         unscheduledSessions.remove(session);
-        scheduledSessions.add(session);
+
+        if(!scheduledSessions.contains(session)) {
+            scheduledSessions.add(session);
+        }
+        
     }
 
     public void addUnscheduledSession(Session session) {

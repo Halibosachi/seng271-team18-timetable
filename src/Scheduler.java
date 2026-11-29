@@ -1,5 +1,6 @@
 import model.*;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Scheduler {
     private ConstraintChecker constraintChecker;
@@ -9,12 +10,66 @@ public class Scheduler {
     }
 
     public Timetable generateTimetable(List<Session> sessions, List<Room> rooms) {
-        // TODO: Implement scheduling in Code v3
-        return new Timetable();
+        
+        Timetable timetable = new Timetable();
+
+        List<Session> orderSessions = new ArrayList<>();
+
+        for(Session session : sessions) {
+            if(session.hasFixedTime()) {
+                orderSessions.add(session);
+            }
+        }
+
+        for(Session session : sessions) {
+            if(!session.hasFixedTime()) {
+                orderSessions.add(session);
+            }
+        }
+
+        for(Session session : orderSessions) {
+            if(!tryAssignSession(session, rooms, timetable)) {
+                session.setUnscheduledInfo("No valid assignment found", "UNSCHEDULED");
+                timetable.addUnscheduledSession(session);
+            }
+        }
+
+        return timetable;
+
     }
 
     public boolean tryAssignSession(Session session, List<Room> rooms, Timetable timetable) {
-        // TODO: Implement candidate search in Code v3
+        
+        List<TimeSlot> candidateSlots = new ArrayList<>();
+
+        if(session.hasFixedTime()) {
+            candidateSlots.add(session.getFixedSlot());
+        } else {
+            String[] days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
+            for(String day : days) {
+                for(int hour = 9; hour <= 17 - session.getDurationHours(); hour++) {
+                    TimeSlot timeSlot = new TimeSlot(day, hour, session.getDurationHours());
+                    candidateSlots.add(timeSlot);
+                }
+            }
+        }
+        
+        for(TimeSlot slot : candidateSlots) {
+            for(Room room : rooms) {
+
+                if(session.hasSpecificRoom() && !session.getRequiredRoomId().equals(room.getId())) {
+                    continue;
+                }
+
+                if(constraintChecker.checkAllHardConstraints(session, slot, room, timetable)) {
+                    session.assign(slot, room);
+                    timetable.addScheduledSession(session);
+                    return true;
+                }
+            }
+        }
+        
         return false;
+
     }
 }
