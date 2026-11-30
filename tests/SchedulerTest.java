@@ -6,9 +6,9 @@ public class SchedulerTest {
 
     public static void main(String[] args) {
 
-        // 1. Create instructor
-        Instructor instructor =
-            new Instructor("INS01", "Ali");
+        // 1. Create instructors
+        Instructor instructor = new Instructor("INS01", "Ali");
+        Instructor instructor2 = new Instructor("INS02", "Mehmet");
 
         // 2. Create rooms
         Room room = new Room("C105", "Classroom", 70);
@@ -30,7 +30,7 @@ public class SchedulerTest {
             "SENG202",
             "Software Design",
             3,
-            instructor,
+            instructor2,
             2,
             0,
             40,
@@ -41,7 +41,7 @@ public class SchedulerTest {
         List<Session> sessions = new ArrayList<>(course.createTheoryAndLabSessions());
         sessions.addAll(course2.createTheoryAndLabSessions());
 
-        List<Room> rooms = List.of(room, room2);
+        List<Room> rooms = List.of(room);
 
         // 5. Create scheduler
         Scheduler scheduler = new Scheduler(new ConstraintChecker());
