@@ -5,19 +5,26 @@ import java.util.List;
 
 public class Room {
     private String id;
+    private String name;
     private String type;
     private int capacity;
     private List<TimeSlot> unavailableSlots;
 
     public Room(String id, String type, int capacity) {
-        this.id = id;
-        this.type = type;
-        this.capacity = capacity;
-        this.unavailableSlots = new ArrayList<>();
+        this(id, id, type, capacity, new ArrayList<>());
+    }
+
+    public Room(String id, String name, String type, int capacity) {
+        this(id, name, type, capacity, new ArrayList<>());
     }
 
     public Room(String id, String type, int capacity, List<TimeSlot> unavailableSlots) {
+        this(id, id, type, capacity, unavailableSlots);
+    }
+
+    public Room(String id, String name, String type, int capacity, List<TimeSlot> unavailableSlots) {
         this.id = id;
+        this.name = (name != null && !name.isEmpty()) ? name : id;
         this.type = type;
         this.capacity = capacity;
         this.unavailableSlots = unavailableSlots != null ? unavailableSlots : new ArrayList<>();
@@ -59,6 +66,10 @@ public class Room {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public String getType() {
         return type;
     }
@@ -69,5 +80,10 @@ public class Room {
 
     public List<TimeSlot> getUnavailableSlots() {
         return unavailableSlots;
+    }
+
+    @Override
+    public String toString() {
+        return id + " (" + name + ", " + type + ", cap=" + capacity + ")";
     }
 }
