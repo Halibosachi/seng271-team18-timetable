@@ -23,24 +23,22 @@ javac -d out src/*.java src/model/*.java
 java -cp out Main
 ```
 
-Alternatively, open the project folder in a Java-compatible IDE such as VS Code and run `src/Main.java` with the Java development tools configured.
+Alternatively, open the project folder in a Java-compatible IDE such as VS Code and run `src/Main.java`.
 
 ## Input Files
 
 | File | Format | Content |
 |---|---|---|
-| `data/courses.csv` | CSV | Course information and curriculum |
-| `data/instructors.txt` | TXT | Instructor availability and preferences |
-| `data/rooms.csv` | CSV | Classrooms, laboratories, capacity, and availability |
+| `data/courses.csv` | CSV | Course information, student counts, and theory/lab hours |
+| `data/instructors.txt` | TXT | Instructor information and availability |
+| `data/rooms.csv` | CSV | Room types, capacities, and availability |
 | `data/constraints.txt` | TXT | Special scheduling requests |
 
-The expected file formats are described in Section 5 of `SRS-v2`.
+The application loads and validates input files, creates the corresponding objects, and reports warnings for invalid records.
 
-**Code v1 note:** Input files are included as examples. Complete parsing and validation are planned for later code versions.
+Detailed input formats are documented in the SRS under `docs/requirements/`.
 
 ## Using the Application
-
-The application displays the following console menu:
 
 | Menu option | What it does |
 |---|---|
@@ -49,57 +47,98 @@ The application displays the following console menu:
 | 3 | View timetable by year group |
 | 4 | View all scheduled sessions |
 | 5 | View unscheduled sessions and warnings |
-| 6 | Modify or remove an assignment |
+| 6 | Modify or remove an assignment (not yet implemented) |
 | 7 | Generate classroom request email |
 | 8 | Save timetable to file |
 | 0 | Exit |
 
-**Code v1 note:** The menu is operational, but most scheduling, data-loading, modification, and reporting features are currently placeholders or incomplete implementations.
+## Scheduling Algorithm
+
+The application uses a Greedy First-Fit scheduling algorithm.
+
+- Courses are divided into theory and laboratory sessions.
+- Sessions with mandatory fixed-time requirements are processed first.
+- Remaining sessions are processed in input order.
+- The Scheduler searches for valid time slots and rooms.
+- All nine hard constraints are checked before accepting an assignment.
+- Sessions that cannot be placed are recorded as unscheduled.
+
+The scheduling algorithm is implemented in `Scheduler.java`, while hard-constraint validation is handled by `ConstraintChecker.java`.
 
 ## Outputs
 
-The system is designed to save generated files in the `output/` directory, including:
+The application provides:
 
-- Weekly timetables
+- Weekly timetables by year group
 - Scheduled and unscheduled session reports
-- Scheduling warnings
+- Input validation warnings
 - Classroom request email drafts
+- Timetable export to `output/timetable.txt`
 
-Complete output generation is planned for later versions.
+Generated output files are stored in the `output/` directory.
+
+## Testing
+
+Basic Scheduler tests and a standalone demonstration are available in the `tests/` directory.
+
+### Compile the Tests
+
+From the repository root, compile the application and test files together:
+
+```bash
+javac -d out src/*.java src/model/*.java tests/*.java
+```
+
+### Run Scheduler Tests
+
+Run the automated scheduling tests:
+
+```bash
+java -cp out SchedulerTest
+```
+
+### Run Scheduler Demo
+
+Run the standalone demonstration with scheduling constraints:
+
+```bash
+java -cp out SchedulerDemo
+```
+
+Test screenshots and integration evidence are stored in `docs/testing/`.
 
 ## Repository Structure
 
 ```text
-docs/requirements/   SRS versions
-docs/design/         SDD versions and diagram source files
-docs/testing/        Test results (planned)
-docs/checkpoints/    Checkpoint reports
-data/                Sample input files
-src/                 Main application and service classes
-src/model/           Domain model classes
-output/              Generated timetables and reports
+data/                 Sample input files
+docs/
+    requirements/     SRS documents
+    design/           SDD documents and UML diagrams
+    testing/          Test evidence and screenshots
+    checkpoints/      Checkpoint reports
+src/                  Application and service classes
+src/model/            Domain model classes
+tests/                Scheduler tests and demo
+output/               Generated reports
 ```
 
 ## Versions
 
 | Version | Tag | Date | Summary |
 |---|---|---|---|
-| Code v1 | `code-v1` | 09.11.2026 | Initial Java class skeleton, domain models, and runnable console menu |
-
-The version table will be updated as new code versions are released.
+| Code v1 | `code-v1` | 09.11.2026 | Initial Java class skeleton and console menu |
 
 ## Known Limitations
 
-- Automatic timetable generation is not yet implemented.
-- Hard and soft constraint-checking methods are currently stubs.
-- CSV/TXT parsing and validation are not yet complete.
-- Conflict reports and timetable modifications are not fully implemented.
-- Sample input formats require final synchronization with the SRS.
-- The planned greedy first-fit algorithm does not guarantee an optimal timetable.
+- Manual assignment modification and removal are not yet implemented.
+- Soft-constraint evaluation is not yet implemented.
+- Unscheduled sessions currently receive generic failure reasons.
+- Room-type requirements need further clarification.
+- The Greedy First-Fit algorithm does not use backtracking and does not guarantee an optimal timetable.
 
 ## Documents
 
 - SRS: `docs/requirements/`
-- SDD and UML diagrams: `docs/design/`
-- Test results (planned): `docs/testing/Test-Results.pdf`
+- SDD and UML: `docs/design/`
+- Test evidence: `docs/testing/`
 - Checkpoint reports: `docs/checkpoints/`
