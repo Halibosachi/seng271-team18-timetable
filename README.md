@@ -122,11 +122,18 @@ tests/                Scheduler tests and demo
 output/               Generated reports
 ```
 
+
 ## Versions
 
 | Version | Tag | Date | Summary |
 |---|---|---|---|
-| Code v1 | `code-v1` | 09.11.2026 | Initial Java class skeleton and console menu |
+| Code v1 | `code-v1` | 09.11.2026 | Initial Java class skeleton, domain models, and console menu |
+| Code v2 | `code-v2` | 01.12.2026 | Implementation of all nine hard constraints |
+| Code v3 | `code-v3` | 01.12.2026 | Greedy First-Fit scheduling, initial tests, and demonstration |
+| Code v4 | `code-v4` | 01.12.2026 | Integrated input processing, scheduling, reporting, and application testing |
+
+Release notes for each version are available on the [GitHub Releases page](https://github.com/Halibosachi/seng271-team18-timetable/releases).
+
 
 ## Known Limitations
 
