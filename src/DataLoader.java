@@ -12,6 +12,7 @@ import model.Room;
 import model.Session;
 import model.SpecialRequest;
 import model.TimeSlot;
+import java.util.Locale;
 
 public class DataLoader {
     private List<String> warnings;
@@ -554,7 +555,7 @@ public class DataLoader {
     }
 
     private boolean isHeaderLine(String line, String... headerPrefixes) {
-        String lower = line.toLowerCase();
+        String lower = line.toLowerCase(Locale.ROOT);
         for (String prefix : headerPrefixes) {
             if (lower.startsWith(prefix)) {
                 return true;
