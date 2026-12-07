@@ -72,4 +72,32 @@ public class Scheduler {
         return false;
 
     }
+
+    public boolean modifyAssignment(Session session, TimeSlot newSlot, Room newRoom, Timetable timetable) {
+        if(!timetable.getScheduledSessions().contains(session)) {
+            return false;
+        }
+
+        if(newSlot == null || newRoom == null) {
+            return false;
+        }
+
+        if(session.hasSpecificRoom() && !session.getRequiredRoomId().equals(newRoom.getId())) {
+            return false;
+        }
+
+        if(newSlot.getDuration() != session.getDurationHours()) {
+            return false;
+        }
+
+        if(!constraintChecker.checkAllHardConstraints(session, newSlot, newRoom, timetable)) {
+            return false;
+        }
+
+        
+
+        session.assign(newSlot, newRoom);
+        return true;
+
+    }
 }

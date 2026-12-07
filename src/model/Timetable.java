@@ -42,6 +42,19 @@ public class Timetable {
     public List<String> getSoftWarnings() {
         return  softWarnings;
     }
+
+    public boolean removeAssignment(Session session) {
+        if(!scheduledSessions.contains(session)) {
+            return false;
+        } 
+
+        session.unassign();
+        scheduledSessions.remove(session);
+        session.setUnscheduledInfo("Removed manually", "MANUAL_REMOVAL");
+        addUnscheduledSession(session);
+        return true;
+        
+    }
     
     
 }

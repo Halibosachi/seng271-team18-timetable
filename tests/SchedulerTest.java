@@ -78,5 +78,38 @@ public class SchedulerTest {
             System.out.println("FAIL - Time overlap");
         }
 
+        // TEST 1: Valid modification
+
+        Session target = timetable.getScheduledSessions().get(0); // SENG201-T
+        Room originalRoom = target.getAssignedRoom();
+
+        TimeSlot validSlot = new TimeSlot("Tuesday", 9, 3);
+
+        boolean result1 = scheduler.modifyAssignment(
+                target, validSlot, originalRoom, timetable);
+
+        System.out.println("Test 1 - Valid modification: " + result1);
+        System.out.println("New slot: " + target.getAssignedSlot());
+
+
+        // TEST 2: Room conflict
+        // SENG202-T occupies C105 on Monday 12:00-14:00.
+        // Moving SENG201-T to Monday 11:00-14:00 causes overlap.
+
+        TimeSlot conflictingSlot = new TimeSlot("Monday", 11, 3);
+
+        boolean result2 = scheduler.modifyAssignment(
+                target, conflictingSlot, originalRoom, timetable);
+
+        System.out.println("Test 2 - Conflict rejected: " + !result2);
+
+
+        // TEST 3: Previous assignment preserved
+
+        boolean preserved = target.getAssignedSlot() == validSlot;
+
+        System.out.println("Test 3 - Assignment preserved: " + preserved);
+        System.out.println("Final slot: " + target.getAssignedSlot());
+
     }
 }
