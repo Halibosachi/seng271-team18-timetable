@@ -117,5 +117,10 @@ public class ConstraintChecker {
     public boolean checkRoomAvailability(Room room, TimeSlot slot) {   
         return room.isAvailable(slot);
     }
+
+    // SC-02 Instructur preference
+    public boolean checkInstructorPreference(Session session) {
+        return session.getCourse().getInstructor().prefers(session.getAssignedSlot());
+    }
     
 }

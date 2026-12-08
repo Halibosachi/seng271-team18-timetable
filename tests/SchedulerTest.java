@@ -46,8 +46,18 @@ public class SchedulerTest {
         // 5. Create scheduler
         Scheduler scheduler = new Scheduler(new ConstraintChecker());
 
+        instructor.addPreferredSlot(new TimeSlot("Tuesday", 9, 3));
+        instructor2.addPreferredSlot(new TimeSlot("Monday", 12, 2));
+
         // Generate timetable
         Timetable timetable = scheduler.generateTimetable(sessions, rooms);
+
+        for (String warning : timetable.getSoftWarnings()) {
+            System.out.println(warning);
+        }
+
+        System.out.println("Soft warning count: "
+                + timetable.getSoftWarnings().size());
 
         // Print scheduled session count
         System.out.println("Scheduled: " + timetable.getScheduledSessions().size());
@@ -90,6 +100,8 @@ public class SchedulerTest {
 
         System.out.println("Test 1 - Valid modification: " + result1);
         System.out.println("New slot: " + target.getAssignedSlot());
+
+        System.out.println("Warnings after modification: " + timetable.getSoftWarnings().size());
 
 
         // TEST 2: Room conflict

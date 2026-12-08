@@ -34,6 +34,8 @@ public class Scheduler {
             }
         }
 
+        updateSoftWarnings(timetable);
+
         return timetable;
 
     }
@@ -94,10 +96,21 @@ public class Scheduler {
             return false;
         }
 
-        
-
         session.assign(newSlot, newRoom);
+        updateSoftWarnings(timetable);
         return true;
 
     }
+
+    public void updateSoftWarnings(Timetable timetable) {
+        timetable.getSoftWarnings().clear();
+
+        for(Session session : timetable.getScheduledSessions()) {
+            if(!constraintChecker.checkInstructorPreference(session)) {
+                timetable.addSoftWarning("SC-02 " + session.getSessionId() + " is outside instructor's preferred hours.");
+            }
+        }
+    }
+
+
 }
