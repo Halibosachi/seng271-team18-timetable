@@ -111,5 +111,33 @@ public class SchedulerTest {
         System.out.println("Test 3 - Assignment preserved: " + preserved);
         System.out.println("Final slot: " + target.getAssignedSlot());
 
+        // TEST 4: Invalid duration
+
+        TimeSlot invalidSlot = new TimeSlot("Tuesday", 9, 2);
+
+        boolean result4 = scheduler.modifyAssignment(
+                target, invalidSlot, originalRoom, timetable);
+
+        boolean test4Passed = !result4
+                && target.getAssignedSlot() == validSlot;
+
+        System.out.println("Test 4 - Invalid duration rejected: "
+                + test4Passed);
+
+        // TEST 5: Cannot modify an unscheduled session
+
+        boolean removed = timetable.removeAssignment(target);
+
+        boolean result5 = scheduler.modifyAssignment(
+                target, validSlot, originalRoom, timetable);
+
+        boolean test5Passed = removed
+                && !result5
+                && !target.isScheduled()
+                && timetable.getUnscheduledSessions().contains(target);
+
+        System.out.println("Test 5 - Unscheduled modification rejected: "
+                + test5Passed);
+
     }
 }
