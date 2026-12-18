@@ -45,6 +45,51 @@ public class SchedulerDemo {
             System.out.println(session.getSessionId() + " -> Unscheduled");
         }
 
+        // TEST: SC-01 - Theory before Laboratory
+
+        Session theory = sessions.get(0); // SENG201-T
+
+        System.out.println("Warnings before modification: "
+                + timetable.getSoftWarnings().size());
+
+        TimeSlot newSlot = new TimeSlot("Tuesday", 9, 3);
+
+        boolean modified = scheduler.modifyAssignment(
+                theory, newSlot, room1, timetable);
+
+        System.out.println("Modified: " + modified);
+
+        for (String warning : timetable.getSoftWarnings()) {
+            System.out.println(warning);
+        }
+
+        System.out.println("Warnings after modification: "
+                + timetable.getSoftWarnings().size());
+
+                // TEST: SC-01 - Warning removal
+
+        TimeSlot originalSlot = new TimeSlot("Monday", 9, 3);
+
+        boolean restored = scheduler.modifyAssignment(
+                theory, originalSlot, room1, timetable);
+
+        System.out.println("Restored: " + restored);
+        System.out.println("Warnings after restoration: "
+                + timetable.getSoftWarnings().size());
+
+        // TEST: SC-01 - Special permission
+
+        course1.setLabBeforeTheoryAllowed(true);
+
+        boolean modifiedWithPermission = scheduler.modifyAssignment(
+                theory, newSlot, room1, timetable);
+
+        System.out.println("Modified with permission: "
+                + modifiedWithPermission);
+
+        System.out.println("Warnings with permission: "
+                + timetable.getSoftWarnings().size());        
+
         
 
     }

@@ -13,6 +13,7 @@ public class Course {
     private int studentCount;
     private String requiredRoomType;
     private List<Session> sessions;
+    private boolean labBeforeTheoryAllowed = false;
 
     public Course(String code, String title, int yearGroup, Instructor instructor,
                   int theoryHours, int labHours, int studentCount, String requiredRoomType) {
@@ -78,5 +79,13 @@ public class Course {
 
     public String getRequiredRoomType() {
         return requiredRoomType;
+    }
+
+    public boolean isLabBeforeTheoryAllowed() {
+        return labBeforeTheoryAllowed;
+    }
+
+    public void setLabBeforeTheoryAllowed(boolean allowed) {
+        this.labBeforeTheoryAllowed = allowed;
     }
 }

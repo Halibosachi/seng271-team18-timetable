@@ -122,5 +122,36 @@ public class ConstraintChecker {
     public boolean checkInstructorPreference(Session session) {
         return session.getCourse().getInstructor().prefers(session.getAssignedSlot());
     }
+
+    private int dayIndex(String day) {
+    String[] days = { "Monday", "Tuesday", "Wednesday","Thursday", "Friday"};
+
+    for (int i = 0; i < days.length; i++) {
+        if (days[i].equalsIgnoreCase(day)) {
+            return i;
+        }
+    }
+
+    return -1;
+    }
+
+
+    public boolean checkTheoryBeforeLab(Session theory, Session lab) {
+
+    TimeSlot theorySlot = theory.getAssignedSlot();
+    TimeSlot labSlot = lab.getAssignedSlot();
+
+    int theoryDay = dayIndex(theorySlot.getDay());
+    int labDay = dayIndex(labSlot.getDay());
+
+    if(theoryDay < labDay) {
+        return true;
+    } else if(theoryDay == labDay) {
+        return theorySlot.getEndHour() <= labSlot.getStartHour();
+    }
+
+    return false;
+
+    }
     
 }

@@ -109,6 +109,17 @@ public class Scheduler {
             if(!constraintChecker.checkInstructorPreference(session)) {
                 timetable.addSoftWarning("SC-02 " + session.getSessionId() + " is outside instructor's preferred hours.");
             }
+
+            if(session.getKind().equals("THEORY") && !session.getCourse().isLabBeforeTheoryAllowed()) {
+                for(Session other : session.getCourse().getSessions()) {
+                    if(other.getKind().equals("LAB") && other.isScheduled()) {
+                        if(!constraintChecker.checkTheoryBeforeLab(session, other)) {
+                            timetable.addSoftWarning("SC-01 " + session.getSessionId() + " is scheduled after its laboratory session. ");
+                        }
+                    }
+                }
+            }
+
         }
     }
 
