@@ -30,7 +30,7 @@ public class Scheduler {
 
         for(Session session : orderSessions) {
             if(!tryAssignSession(session, rooms, timetable)) {
-                session.setUnscheduledInfo("No valid assignment found", "UNSCHEDULED");
+                session.unassign();
                 timetable.addUnscheduledSession(session);
             }
         }
@@ -57,22 +57,70 @@ public class Scheduler {
             }
         }
         
+        String timeProblem = "No valid time slot found.";
+        String roomProblem = "No suitable room found.";
+        boolean validTimeFound = false;
+        int bestPriority = 0;
+
         for(TimeSlot slot : candidateSlots) {
+
+            timeProblem = constraintChecker.getTimeProblem(session, slot, timetable);
+            
+            if(timeProblem != null) {
+            continue;
+            }
+
+            validTimeFound = true;
+
             for(Room room : rooms) {
 
-                if(session.hasSpecificRoom() && !session.getRequiredRoomId().equals(room.getId())) {
-                    continue;
-                }
+            if(session.hasSpecificRoom() &&
+            !session.getRequiredRoomId().equals(room.getId())) {
+                continue;
+            }
 
-                if(constraintChecker.checkAllHardConstraints(session, slot, room, timetable)) {
-                    session.assign(slot, room);
-                    timetable.addScheduledSession(session);
-                    return true;
+            String problem = constraintChecker.getRoomProblem(session, slot, room, timetable);
+
+            if(problem == null) {
+                session.assign(slot, room);
+                timetable.addScheduledSession(session);
+                return true;
+            }
+
+            int priority = 1;
+
+            if (constraintChecker.checkRoomType(session, room)) {
+                if (constraintChecker.checkRoomCapacity(session, room)) {
+                    priority = 3;
+                } else {
+                    priority = 2;
                 }
             }
+
+            if (priority > bestPriority) {
+                bestPriority = priority;
+                roomProblem = problem;
+            }
+
+        }
+
         }
         
-        return false;
+            if (!validTimeFound) {
+            session.setUnscheduledInfo(timeProblem, "CONSTRAINT");
+            } 
+            else if (session.hasSpecificRoom()) {
+                session.setUnscheduledInfo(
+                    "Required room " + session.getRequiredRoomId()
+                    + ": " + roomProblem, "CONSTRAINT");
+            } 
+            else {
+                session.setUnscheduledInfo(roomProblem, "NO ROOM");
+            }
+
+        return false;      
+
+        
 
     }
 
