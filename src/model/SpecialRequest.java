@@ -44,6 +44,11 @@ public class SpecialRequest {
             return true;
         }
 
+        if ("LAB_BEFORE_THEORY".equalsIgnoreCase(requestType)) {
+            session.getCourse().setLabBeforeTheoryAllowed(true);
+            return true;
+        }
+
         return false;
     }
 
