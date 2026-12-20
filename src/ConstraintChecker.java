@@ -3,15 +3,8 @@ import model.*;
 public class ConstraintChecker {
     
     public boolean checkAllHardConstraints(Session session, TimeSlot slot, Room room, Timetable timetable) {
-        return checkInstructorConflict(session, slot,  timetable) 
-            && checkRoomConflict(session, slot, room, timetable)
-            && checkYearGroupConflict(session, slot, timetable)
-            && checkWorkingHours(slot)
-            && checkRoomCapacity(session, room)
-            && checkRoomType(session, room)
-            && checkInstructorAvailability(session, slot)
-            && checkFixedTime(session, slot)
-            && checkRoomAvailability(room, slot);
+        return getTimeProblem(session, slot, timetable) == null
+        && getRoomProblem(session, slot, room, timetable) == null;
     }
 
     // HC-01: Instructor conflict
@@ -118,7 +111,7 @@ public class ConstraintChecker {
         return room.isAvailable(slot);
     }
 
-    // SC-02 Instructur preference
+    // SC-02 Instructor preference
     public boolean checkInstructorPreference(Session session) {
         return session.getCourse().getInstructor().prefers(session.getAssignedSlot());
     }
@@ -152,6 +145,97 @@ public class ConstraintChecker {
 
     return false;
 
+    }
+
+    public boolean checkConsecutiveSessions(Session theory, Session lab) {
+    TimeSlot theorySlot = theory.getAssignedSlot();
+    TimeSlot labSlot = lab.getAssignedSlot();
+
+    if (!theorySlot.getDay().equalsIgnoreCase(labSlot.getDay())) {
+        return false;
+    }
+
+    return theorySlot.getEndHour() == labSlot.getStartHour() || labSlot.getEndHour() == theorySlot.getStartHour();
+    }
+
+    public int getGapHours(Session first, Session second) {
+    TimeSlot firstSlot = first.getAssignedSlot();
+    TimeSlot secondSlot = second.getAssignedSlot();
+
+    if (first.getCourse().getYearGroup() != second.getCourse().getYearGroup()) {
+        return 0;
+    }
+    
+    if (!firstSlot.getDay().equalsIgnoreCase(secondSlot.getDay())) {
+        return 0;
+    }
+    
+    if ((secondSlot.getStartHour() - firstSlot.getEndHour()) > 0) {
+        return secondSlot.getStartHour() - firstSlot.getEndHour();
+    } else {
+        return 0;
+    }
+
+    }
+
+    public String getTimeProblem(Session session, TimeSlot slot, Timetable timetable) {
+    
+    if (slot == null || slot.getDuration() != session.getDurationHours()) {
+    return "Invalid session duration.";
+    }
+
+    if (!checkWorkingHours(slot)) {
+        return "HC-04: Outside working hours.";
+    }
+
+    // HC-08 Fixed time
+    if (!checkFixedTime(session, slot)) {
+        return "HC-08: not in fixed-slot";
+    }
+    
+    // HC-07 Instructor availability
+    if (!checkInstructorAvailability(session, slot)) {
+        return "HC-07 not in instructor's working hours";
+    }
+
+    // HC-01 Instructor conflict
+    if (!checkInstructorConflict(session, slot, timetable)) {
+        return "HC-01 Instructor has overlapping courses";
+    }
+
+    // HC-03 Year group conflict
+    if (!checkYearGroupConflict(session, slot, timetable)) {
+        return "HC-03 year group has overlapping courses";
+    }
+
+    return null;
+    }
+
+    public String getRoomProblem(Session session, TimeSlot slot,
+                             Room room, Timetable timetable) {
+
+    // HC-06 Room type
+    if (!checkRoomType(session, room)) {
+        return "HC-06: Incorrect room type.";
+    }
+
+    // HC-05 Room capacity
+    if (!checkRoomCapacity(session, room)) {
+        return "HC-05: Insufficient room capacity.";
+    }
+
+    // HC-09 Room availability
+    if (!checkRoomAvailability(room, slot)) {
+        return "HC-09 Unavailable room.";
+    }
+
+
+    // HC-02 Room conflict
+    if (!checkRoomConflict(session, slot, room, timetable)) {
+        return "HC-02 room conflict";
+    }
+
+    return null;
     }
     
 }

@@ -73,6 +73,10 @@ public class SpecialRequest {
             return false;
         }
 
+        if("LAB_BEFORE_THEORY".equalsIgnoreCase(requestType)) {
+            return applyToSession(courseSessions.get(0));
+        }
+
         if ("FIXED_TIME".equalsIgnoreCase(requestType)) {
             // Apply course-level fixed time to the THEORY session first (or first session if no theory exists)
             for (Session session : courseSessions) {

@@ -1,6 +1,7 @@
 import model.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class Scheduler {
     private ConstraintChecker constraintChecker;
@@ -110,18 +111,83 @@ public class Scheduler {
                 timetable.addSoftWarning("SC-02 " + session.getSessionId() + " is outside instructor's preferred hours.");
             }
 
-            if(session.getKind().equals("THEORY") && !session.getCourse().isLabBeforeTheoryAllowed()) {
+            if(session.getKind().equals("THEORY")) {
                 for(Session other : session.getCourse().getSessions()) {
                     if(other.getKind().equals("LAB") && other.isScheduled()) {
-                        if(!constraintChecker.checkTheoryBeforeLab(session, other)) {
+                       
+                        if(!session.getCourse().isLabBeforeTheoryAllowed() &&
+                           !constraintChecker.checkTheoryBeforeLab(session, other) ) {
                             timetable.addSoftWarning("SC-01 " + session.getSessionId() + " is scheduled after its laboratory session. ");
-                        }
+                           }
+
+                           if(!constraintChecker.checkConsecutiveSessions(session, other)) {
+                            timetable.addSoftWarning("SC-04 " + session.getSessionId() + " and " + other.getSessionId() + " are not consecutive.");
+                           }
+
+
                     }
                 }
             }
 
         }
+
+        addGapWarnings(timetable);
     }
+
+    private void addGapWarnings(Timetable timetable) {
+
+    List<Session> sorted = new ArrayList<>(timetable.getScheduledSessions());
+
+    sorted.sort(Comparator
+            .comparingInt((Session s) -> s.getCourse().getYearGroup())
+            .thenComparing(s -> s.getAssignedSlot().getDay(),
+                    String.CASE_INSENSITIVE_ORDER)
+            .thenComparingInt(s -> s.getAssignedSlot().getStartHour()));
+
+        for (int i = 0; i < sorted.size() - 1; i++) {
+            Session first = sorted.get(i);
+            Session second = sorted.get(i+1);
+
+            int gap = constraintChecker.getGapHours(first, second);
+
+            boolean lastOfDay = i + 2 >= sorted.size() 
+                    || sorted.get(i + 2).getCourse().getYearGroup()
+                    != second.getCourse().getYearGroup()
+                    || !sorted.get(i + 2).getAssignedSlot().getDay()
+                    .equalsIgnoreCase(second.getAssignedSlot().getDay());
+
+            if (gap > 0 && lastOfDay && canMoveEarlier(second, gap, timetable)) {
+                timetable.addSoftWarning("SC-03 Year " + first.getCourse().getYearGroup()+ " has a " + gap + "-hour gap on "+ first.getAssignedSlot().getDay());
+            }
+        }
+    }
+
+    private boolean canMoveEarlier(Session session, int gap, Timetable timetable) {
+
+    if (session.hasFixedTime()) {
+        return false;
+    }
+
+    TimeSlot currentSlot = session.getAssignedSlot();
+
+    TimeSlot timeSlot = new TimeSlot(currentSlot.getDay(), currentSlot.getStartHour() - gap, session.getDurationHours());
+
+    return constraintChecker.checkAllHardConstraints(session, timeSlot, session.getAssignedRoom(), timetable);
+
+    }
+
+    public boolean removeAssignment(Session session, Timetable timetable) {
+
+        if(!timetable.removeAssignment(session)) {
+            return false;
+        } else {
+            updateSoftWarnings(timetable);
+            return true;
+        }   
+        
+    }
+
+
 
 
 }

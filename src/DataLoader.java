@@ -414,7 +414,8 @@ public class DataLoader {
 
         for (SpecialRequest req : requests) {
             if ("FIXED_TIME".equalsIgnoreCase(req.getRequestType())
-                    || "SPECIFIC_ROOM".equalsIgnoreCase(req.getRequestType())) {
+                    || "SPECIFIC_ROOM".equalsIgnoreCase(req.getRequestType())
+                    ||  "LAB_BEFORE_THEORY".equalsIgnoreCase(req.getRequestType())) {
                 boolean applied = req.applyToSessions(allSessions, rooms);
                 if (!applied) {
                     warnings.add("Could not apply special request: " + req);
