@@ -528,11 +528,14 @@ public class DataLoader {
     }
 
     private int parseHour(String text) {
-        String cleaned = text.trim();
-        if (cleaned.contains(":")) {
-            cleaned = cleaned.split(":")[0].trim();
+    String hour = text.trim();
+
+        if (!hour.matches("[0-9]{1,2}(:00)?")) {
+            throw new NumberFormatException("Invalid hour.");
         }
-        return Integer.parseInt(cleaned);
+
+        return Integer.parseInt(hour.replace(":00", ""));
+
     }
 
     private String normalizeWeekday(String rawDay) {

@@ -167,16 +167,19 @@ public class Main {
 
             System.out.print("Enter new start hour (9-" + (17 - selectedSession.getDurationHours()) + "): ");
             String hourLine = scanner.hasNextLine() ? scanner.nextLine().trim() : "";
-            int startHour;
-            try {
-                if (hourLine.contains(":")) {
-                    hourLine = hourLine.split(":")[0].trim();
-                }
-                startHour = Integer.parseInt(hourLine);
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid hour.");
+
+            if (!hourLine.matches("[0-9]{1,2}(:00)?")) {
+                System.out.println("Invalid hour. Use 9 or 09:00.");
                 return;
             }
+
+            int startHour = Integer.parseInt(hourLine.replace(":00", ""));
+
+            if (startHour < 9 || startHour > 17 - selectedSession.getDurationHours()) {
+                System.out.println("Invalid hour. Outside working hours.");
+                return;
+            }
+
 
             TimeSlot newSlot = new TimeSlot(normalizeWeekday(day), startHour, selectedSession.getDurationHours());
 
