@@ -1,4 +1,5 @@
-roomId, roomName, capacity, roomType
-R101, Main Lab, 60, Laboratory
-B202, Software Lab, 85, Laboratory
-C105, Lecture Hall A, 70, Classroom
+roomId, roomName, capacity, roomType, unavailableSlots
+C104, Lecture Hall B, 45, Classroom, Tuesday 14:00-17:00
+C105, Lecture Hall A, 70, Classroom,
+R101, Main Lab, 60, Laboratory, Wednesday 09:00-12:00
+B202, Software Lab, 85, Laboratory,

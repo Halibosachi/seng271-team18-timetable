@@ -1,5 +1,13 @@
 courseId, courseName, yearGroup, instructorId, expectedStudents, requiredRoomType, theoryHours, labHours
-SENG271, Software Project I, 2, INS01, 60, Laboratory, 3, 2
-SENG201, Data Structures, 2, INS02, 55, Classroom, 3, 2
-SENG301, Operating Systems, 3, INS01, 45, Laboratory, 3, 2
-SENG101, Programming I, 1, INS03, 80, Laboratory, 3, 2
+SENG101, Computer Programming I, 1, INS01, 80, Laboratory, 3, 2
+SENG201, Data Structures, 2, INS02, 55, Laboratory, 3, 2
+SENG203, Discrete Structures, 2, INS03, 58, Classroom, 3, 0
+SENG206, Software Design, 2, INS04, 54, Classroom, 3, 0
+SENG271, Software Project I, 2, INS05, 50, Laboratory, 0, 2
+SENG301, Software Project Management, 3, INS05, 45, Laboratory, 2, 2
+SENG303, Software Testing for Quality Assurance, 3, INS04, 44, Classroom, 3, 0
+SENG315, Concurrent Programming, 3, INS06, 40, Classroom, 3, 0
+SENG383, Software Project III, 3, INS06, 38, Laboratory, 0, 2
+SENG491, Graduation Project I, 4, INS07, 32, Laboratory, 1, 4
+SENG401, Software Security, 4, INS07, 30, Classroom, 3, 0
+SENG405, Mobile Application Development, 4, INS05, 28, Laboratory, 2, 2

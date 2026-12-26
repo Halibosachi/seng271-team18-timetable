@@ -1,4 +1,8 @@
-instructorId, instructorName, unavailableDays
-INS01, John Doe, Monday
-INS02, Jane Smith, Friday
-INS03, Alan Turing, Wednesday
+instructorId, instructorName, unavailableDays, preferredSlots
+INS01, Özlem Kaya, Wednesday, Monday 09:00-12:00
+INS02, Emre Yıldız, Friday, Monday 09:00-14:00
+INS03, Merve Şahin, Tuesday 09:00-12:00,
+INS04, İsmail Öztürk, Monday 09:00-12:00,
+INS05, Zeynep Aydın, Monday,
+INS06, Ömer Çelik, Friday 13:00-17:00, Wednesday 09:00-12:00;Thursday 09:00-12:00
+INS07, Elif Arslan, Tuesday;Friday,
