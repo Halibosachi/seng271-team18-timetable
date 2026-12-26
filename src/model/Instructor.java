@@ -40,9 +40,13 @@ public class Instructor {
             return true;
         }
         for (TimeSlot preferred : preferredSlots) {
-            if (preferred.overlapsWith(slot)) {
+
+            if (preferred.getDay().equalsIgnoreCase(slot.getDay())
+                && slot.getStartHour() >= preferred.getStartHour()
+                && slot.getEndHour() <= preferred.getEndHour()) {
                 return true;
             }
+
         }
         return false;
     }
