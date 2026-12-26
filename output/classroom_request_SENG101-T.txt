@@ -1,0 +1,19 @@
+Subject: Classroom Request for SENG101 (SENG101-T)
+
+Dear Student Affairs Office,
+
+During automatic timetable scheduling for the Software Engineering Department, we could not assign a suitable room for the following course session:
+
+  Course Code        : SENG101 - Computer Programming I
+  Session            : SENG101-T (THEORY)
+  Year Group         : Year 1
+  Instructor         : Özlem Kaya
+  Expected Students  : 80
+  Required Room Type : Classroom
+  Requested Time     : Any available 3-hour consecutive slot (Mon-Fri, 09:00-17:00)
+  Scheduling Note    : HC-05: Insufficient room capacity.
+
+We kindly request an available classroom with capacity for at least 80 students.
+
+Best regards,
+Department Course Timetable Coordinator

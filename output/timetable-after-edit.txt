@@ -1,0 +1,114 @@
+DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM - EXPORT
+
+--- ALL SCHEDULED SESSIONS ---
+Session    | Course                 | Year | Instructor     | Time Slot             | Room            
+-----------+------------------------+------+----------------+-----------------------+-----------------
+SENG101-L  | Computer Programming I | 1    | Özlem Kaya     | Monday 09:00-11:00    | B202 (Laboratory)
+SENG201-T  | Data Structures        | 2    | Emre Yıldız    | Monday 09:00-12:00    | C105 (Classroom)
+SENG201-L  | Data Structures        | 2    | Emre Yıldız    | Monday 12:00-14:00    | R101 (Laboratory)
+SENG303-T  | Software Testing fo... | 3    | İsmail Öztürk  | Monday 12:00-15:00    | C104 (Classroom)
+SENG203-T  | Discrete Structures    | 2    | Merve Şahin    | Monday 14:00-17:00    | C105 (Classroom)
+SENG206-T  | Software Design        | 2    | İsmail Öztürk  | Tuesday 09:00-12:00   | C105 (Classroom)
+SENG301-T  | Software Project Ma... | 3    | Zeynep Aydın   | Tuesday 09:00-11:00   | C104 (Classroom)
+SENG301-L  | Software Project Ma... | 3    | Zeynep Aydın   | Tuesday 11:00-13:00   | B202 (Laboratory)
+SENG405-T  | Mobile Application ... | 4    | Zeynep Aydın   | Tuesday 13:00-15:00   | C105 (Classroom)
+SENG405-L  | Mobile Application ... | 4    | Zeynep Aydın   | Tuesday 15:00-17:00   | R101 (Laboratory)
+SENG315-T  | Concurrent Programming | 3    | Ömer Çelik     | Wednesday 09:00-12:00 | C105 (Classroom)
+SENG491-T  | Graduation Project I   | 4    | Elif Arslan    | Wednesday 11:00-12:00 | C104 (Classroom)
+SENG491-L  | Graduation Project I   | 4    | Elif Arslan    | Wednesday 12:00-16:00 | R101 (Laboratory)
+SENG383-L  | Software Project III   | 3    | Ömer Çelik     | Thursday 09:00-11:00  | R101 (Laboratory)
+SENG401-T  | Software Security      | 4    | Elif Arslan    | Thursday 09:00-12:00  | C104 (Classroom)
+SENG271-L  | Software Project I     | 2    | Zeynep Aydın   | Friday 10:00-12:00    | R101 (Laboratory)
+
+
+==========================================================================================
+WEEKLY TIMETABLE - YEAR 1
+==========================================================================================
+Time         | Monday           | Tuesday          | Wednesday        | Thursday         | Friday          
+-------------+------------------+------------------+------------------+------------------+------------------
+09:00-10:00  | SENG101-L (B202) | -                | -                | -                | -               
+10:00-11:00  | SENG101-L (B202) | -                | -                | -                | -               
+11:00-12:00  | -                | -                | -                | -                | -               
+12:00-13:00  | -                | -                | -                | -                | -               
+13:00-14:00  | -                | -                | -                | -                | -               
+14:00-15:00  | -                | -                | -                | -                | -               
+15:00-16:00  | -                | -                | -                | -                | -               
+16:00-17:00  | -                | -                | -                | -                | -               
+
+Session Details (Year 1):
+  - SENG101-L  | Computer Programming I                 | Özlem Kaya     | Monday 09:00-11:00    | Room: B202 (Laboratory)
+
+
+==========================================================================================
+WEEKLY TIMETABLE - YEAR 2
+==========================================================================================
+Time         | Monday           | Tuesday          | Wednesday        | Thursday         | Friday          
+-------------+------------------+------------------+------------------+------------------+------------------
+09:00-10:00  | SENG201-T (C105) | SENG206-T (C105) | -                | -                | -               
+10:00-11:00  | SENG201-T (C105) | SENG206-T (C105) | -                | -                | SENG271-L (R101)
+11:00-12:00  | SENG201-T (C105) | SENG206-T (C105) | -                | -                | SENG271-L (R101)
+12:00-13:00  | SENG201-L (R101) | -                | -                | -                | -               
+13:00-14:00  | SENG201-L (R101) | -                | -                | -                | -               
+14:00-15:00  | SENG203-T (C105) | -                | -                | -                | -               
+15:00-16:00  | SENG203-T (C105) | -                | -                | -                | -               
+16:00-17:00  | SENG203-T (C105) | -                | -                | -                | -               
+
+Session Details (Year 2):
+  - SENG201-T  | Data Structures                        | Emre Yıldız    | Monday 09:00-12:00    | Room: C105 (Classroom)
+  - SENG201-L  | Data Structures                        | Emre Yıldız    | Monday 12:00-14:00    | Room: R101 (Laboratory)
+  - SENG203-T  | Discrete Structures                    | Merve Şahin    | Monday 14:00-17:00    | Room: C105 (Classroom)
+  - SENG206-T  | Software Design                        | İsmail Öztürk  | Tuesday 09:00-12:00   | Room: C105 (Classroom)
+  - SENG271-L  | Software Project I                     | Zeynep Aydın   | Friday 10:00-12:00    | Room: R101 (Laboratory)
+
+
+==========================================================================================
+WEEKLY TIMETABLE - YEAR 3
+==========================================================================================
+Time         | Monday           | Tuesday          | Wednesday        | Thursday         | Friday          
+-------------+------------------+------------------+------------------+------------------+------------------
+09:00-10:00  | -                | SENG301-T (C104) | SENG315-T (C105) | SENG383-L (R101) | -               
+10:00-11:00  | -                | SENG301-T (C104) | SENG315-T (C105) | SENG383-L (R101) | -               
+11:00-12:00  | -                | SENG301-L (B202) | SENG315-T (C105) | -                | -               
+12:00-13:00  | SENG303-T (C104) | SENG301-L (B202) | -                | -                | -               
+13:00-14:00  | SENG303-T (C104) | -                | -                | -                | -               
+14:00-15:00  | SENG303-T (C104) | -                | -                | -                | -               
+15:00-16:00  | -                | -                | -                | -                | -               
+16:00-17:00  | -                | -                | -                | -                | -               
+
+Session Details (Year 3):
+  - SENG303-T  | Software Testing for Quality Assurance | İsmail Öztürk  | Monday 12:00-15:00    | Room: C104 (Classroom)
+  - SENG301-T  | Software Project Management            | Zeynep Aydın   | Tuesday 09:00-11:00   | Room: C104 (Classroom)
+  - SENG301-L  | Software Project Management            | Zeynep Aydın   | Tuesday 11:00-13:00   | Room: B202 (Laboratory)
+  - SENG315-T  | Concurrent Programming                 | Ömer Çelik     | Wednesday 09:00-12:00 | Room: C105 (Classroom)
+  - SENG383-L  | Software Project III                   | Ömer Çelik     | Thursday 09:00-11:00  | Room: R101 (Laboratory)
+
+
+==========================================================================================
+WEEKLY TIMETABLE - YEAR 4
+==========================================================================================
+Time         | Monday           | Tuesday          | Wednesday        | Thursday         | Friday          
+-------------+------------------+------------------+------------------+------------------+------------------
+09:00-10:00  | -                | -                | -                | SENG401-T (C104) | -               
+10:00-11:00  | -                | -                | -                | SENG401-T (C104) | -               
+11:00-12:00  | -                | -                | SENG491-T (C104) | SENG401-T (C104) | -               
+12:00-13:00  | -                | -                | SENG491-L (R101) | -                | -               
+13:00-14:00  | -                | SENG405-T (C105) | SENG491-L (R101) | -                | -               
+14:00-15:00  | -                | SENG405-T (C105) | SENG491-L (R101) | -                | -               
+15:00-16:00  | -                | SENG405-L (R101) | SENG491-L (R101) | -                | -               
+16:00-17:00  | -                | SENG405-L (R101) | -                | -                | -               
+
+Session Details (Year 4):
+  - SENG405-T  | Mobile Application Development         | Zeynep Aydın   | Tuesday 13:00-15:00   | Room: C105 (Classroom)
+  - SENG405-L  | Mobile Application Development         | Zeynep Aydın   | Tuesday 15:00-17:00   | Room: R101 (Laboratory)
+  - SENG491-T  | Graduation Project I                   | Elif Arslan    | Wednesday 11:00-12:00 | Room: C104 (Classroom)
+  - SENG491-L  | Graduation Project I                   | Elif Arslan    | Wednesday 12:00-16:00 | Room: R101 (Laboratory)
+  - SENG401-T  | Software Security                      | Elif Arslan    | Thursday 09:00-12:00  | Room: C104 (Classroom)
+
+
+--- UNSCHEDULED SESSIONS ---
+  [NO ROOM] SENG101-T (Computer Programming I, Year 1, 80 students, THEORY 3h)
+      Reason: HC-05: Insufficient room capacity.
+
+--- SOFT-CONSTRAINT WARNINGS ---
+No soft-constraint warnings.
+
