@@ -1,0 +1,412 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="uml" name="Class diagram">
+    <mxGraphModel page="1" pageScale="1" pageWidth="1200" pageHeight="1500" grid="1" gridSize="10" dx="1200" dy="1500" connect="1" arrows="1" math="0" shadow="0" guides="1" tooltips="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="DataLoader" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="6" y="6" width="360" height="279"/>
+        </mxCell>
+        <mxCell id="DataLoader-cap" value="DataLoader" style="rounded=0;fillColor=#d5e8d4;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="DataLoader-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− courses: List&amp;lt;Course&amp;gt;&lt;br&gt;− rooms: List&amp;lt;Room&amp;gt;&lt;br&gt;− instructors: List&amp;lt;Instructor&amp;gt;&lt;br&gt;− requests: List&amp;lt;SpecialRequest&amp;gt;&lt;br&gt;− warnings: List&amp;lt;String&amp;gt;&lt;br&gt;− dataLoaded: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="132"/>
+        </mxCell>
+        <mxCell id="DataLoader-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ loadInputData(): void&lt;br&gt;+ buildSessionsWithRequests():&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Session&amp;gt;&lt;br&gt;+ getWarnings(): List&amp;lt;String&amp;gt;&lt;br&gt;+ isDataLoaded(): boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="167" width="360" height="112"/>
+        </mxCell>
+        <mxCell id="Main" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="420" y="6" width="360" height="299"/>
+        </mxCell>
+        <mxCell id="Main-cap" value="Main" style="rounded=0;fillColor=#e1d5e7;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Main-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− scanner: Scanner&lt;br&gt;− dataLoader: DataLoader&lt;br&gt;− timetable: Timetable&lt;br&gt;− scheduler: Scheduler&lt;br&gt;− reportGenerator: ReportGenerator&lt;br&gt;− timetableGenerated: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="132"/>
+        </mxCell>
+        <mxCell id="Main-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ main(String[]): void&lt;br&gt;+ runMenu(): void&lt;br&gt;− handleLoadData(): void&lt;br&gt;− handleGenerateTimetable(): void&lt;br&gt;− handleModifySession(): void&lt;br&gt;− handleClassroomRequestEmail(): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="167" width="360" height="132"/>
+        </mxCell>
+        <mxCell id="ReportGenerator" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="834" y="6" width="360" height="319"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-cap" value="ReportGenerator" style="rounded=0;fillColor=#f8cecc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− DAYS: String[]&lt;br&gt;− outputDir: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="52"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ generateTimetableAndConflictReport(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Timetable): void&lt;br&gt;+ printYearTimetable(Timetable, int): void&lt;br&gt;+ printAllScheduled(Timetable): void&lt;br&gt;+ printUnscheduledAndWarnings(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Timetable): void&lt;br&gt;+ generateClassroomRequestEmail(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Session): String&lt;br&gt;+ saveEmailToFile(String, String): void&lt;br&gt;+ saveTimetableToFile(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Timetable, String): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="87" width="360" height="232"/>
+        </mxCell>
+        <mxCell id="SpecialRequest" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="6" y="380" width="360" height="259"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-cap" value="SpecialRequest" style="rounded=0;fillColor=#fff2cc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− courseCode: String&lt;br&gt;− requestType: String&lt;br&gt;− mandatory: boolean&lt;br&gt;− targetSlot: TimeSlot&lt;br&gt;− targetRoomId: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="112"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ applyToSession(Session): boolean&lt;br&gt;+ applyToSessions(List&amp;lt;Session&amp;gt;,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Room&amp;gt;): boolean&lt;br&gt;+ isMandatory(): boolean&lt;br&gt;+ getRequestType(): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="147" width="360" height="112"/>
+        </mxCell>
+        <mxCell id="Timetable" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="420" y="380" width="360" height="259"/>
+        </mxCell>
+        <mxCell id="Timetable-cap" value="Timetable" style="rounded=0;fillColor=#dae8fc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Timetable-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− scheduledSessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− unscheduledSessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− softWarnings: List&amp;lt;String&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="72"/>
+        </mxCell>
+        <mxCell id="Timetable-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ addScheduledSession(Session): void&lt;br&gt;+ addUnscheduledSession(Session): void&lt;br&gt;+ removeAssignment(Session): boolean&lt;br&gt;+ addSoftWarning(String): void&lt;br&gt;+ getScheduledSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getUnscheduledSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getSoftWarnings(): List&amp;lt;String&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="107" width="360" height="152"/>
+        </mxCell>
+        <mxCell id="Scheduler" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="834" y="380" width="360" height="319"/>
+        </mxCell>
+        <mxCell id="Scheduler-cap" value="Scheduler" style="rounded=0;fillColor=#f9f7ed;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Scheduler-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− constraintChecker: ConstraintChecker&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="32"/>
+        </mxCell>
+        <mxCell id="Scheduler-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ generateTimetable(List&amp;lt;Session&amp;gt;,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Room&amp;gt;): Timetable&lt;br&gt;+ tryAssignSession(Session,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Room&amp;gt;, Timetable): boolean&lt;br&gt;+ modifyAssignment(Session, TimeSlot,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Room, Timetable): boolean&lt;br&gt;+ removeAssignment(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Session, Timetable): boolean&lt;br&gt;+ updateSoftWarnings(Timetable): void&lt;br&gt;− addGapWarnings(Timetable): void&lt;br&gt;− canMoveEarlier(Session, int,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Timetable): boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="67" width="360" height="252"/>
+        </mxCell>
+        <mxCell id="Course" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="6" y="704" width="360" height="379"/>
+        </mxCell>
+        <mxCell id="Course-cap" value="Course" style="rounded=0;fillColor=#ffe6cc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Course-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− code: String&lt;br&gt;− title: String&lt;br&gt;− yearGroup: int&lt;br&gt;− instructor: Instructor&lt;br&gt;− theoryHours: int&lt;br&gt;− labHours: int&lt;br&gt;− studentCount: int&lt;br&gt;− requiredRoomType: String&lt;br&gt;− sessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− labBeforeTheoryAllowed: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="212"/>
+        </mxCell>
+        <mxCell id="Course-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ createTheoryAndLabSessions():&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;Session&amp;gt;&lt;br&gt;+ getSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getInstructor(): Instructor&lt;br&gt;+ isLabBeforeTheoryAllowed(): boolean&lt;br&gt;+ setLabBeforeTheoryAllowed(boolean): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="247" width="360" height="132"/>
+        </mxCell>
+        <mxCell id="Session" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="420" y="704" width="360" height="439"/>
+        </mxCell>
+        <mxCell id="Session-cap" value="Session" style="rounded=0;fillColor=#e0f7fa;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Session-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− sessionId: String&lt;br&gt;− course: Course&lt;br&gt;− kind: String&lt;br&gt;− durationHours: int&lt;br&gt;− assignedSlot: TimeSlot&lt;br&gt;− assignedRoom: Room&lt;br&gt;− fixedSlot: TimeSlot&lt;br&gt;− requiredRoomId: String&lt;br&gt;− unscheduledReason: String&lt;br&gt;− problemType: String&lt;br&gt;− requestConflict: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="232"/>
+        </mxCell>
+        <mxCell id="Session-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ assign(TimeSlot, Room): void&lt;br&gt;+ unassign(): void&lt;br&gt;+ isScheduled(): boolean&lt;br&gt;+ hasFixedTime(): boolean&lt;br&gt;+ hasSpecificRoom(): boolean&lt;br&gt;+ setUnscheduledInfo(String, String): void&lt;br&gt;+ getRequestConflict(): String&lt;br&gt;+ setRequestConflict(String): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="267" width="360" height="172"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="834" y="739" width="360" height="307"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker-cap" value="ConstraintChecker" style="rounded=0;fillColor=#e1f5fe;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="ConstraintChecker" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ checkAllHardConstraints(Session,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TimeSlot, Room, Timetable): boolean&lt;br&gt;+ getTimeProblem(Session,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;TimeSlot, Timetable): String&lt;br&gt;+ getRoomProblem(Session, TimeSlot,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Room, Timetable): String&lt;br&gt;+ checkInstructorPreference(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Session): boolean&lt;br&gt;+ checkTheoryBeforeLab(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Session, Session): boolean&lt;br&gt;+ checkConsecutiveSessions(&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Session, Session): boolean&lt;br&gt;+ getGapHours(Session, Session): int&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="ConstraintChecker" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="272"/>
+        </mxCell>
+        <mxCell id="Instructor" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="6" y="1193" width="360" height="219"/>
+        </mxCell>
+        <mxCell id="Instructor-cap" value="Instructor" style="rounded=0;fillColor=#d5e8d4;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Instructor-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− id: String&lt;br&gt;− name: String&lt;br&gt;− unavailableSlots: List&amp;lt;TimeSlot&amp;gt;&lt;br&gt;− preferredSlots: List&amp;lt;TimeSlot&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="92"/>
+        </mxCell>
+        <mxCell id="Instructor-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ isAvailable(TimeSlot): boolean&lt;br&gt;+ prefers(TimeSlot): boolean&lt;br&gt;+ addPreferredSlot(TimeSlot): void&lt;br&gt;+ addUnavailableSlot(TimeSlot): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="127" width="360" height="92"/>
+        </mxCell>
+        <mxCell id="TimeSlot" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="420" y="1193" width="360" height="219"/>
+        </mxCell>
+        <mxCell id="TimeSlot-cap" value="TimeSlot" style="rounded=0;fillColor=#ffebee;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="TimeSlot-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− day: String&lt;br&gt;− startHour: int&lt;br&gt;− duration: int&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="72"/>
+        </mxCell>
+        <mxCell id="TimeSlot-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ overlapsWith(TimeSlot): boolean&lt;br&gt;+ isWithinWorkingHours(): boolean&lt;br&gt;+ getStartHour(): int&lt;br&gt;+ getEndHour(): int&lt;br&gt;+ getDuration(): int&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="107" width="360" height="112"/>
+        </mxCell>
+        <mxCell id="Room" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="834" y="1193" width="360" height="239"/>
+        </mxCell>
+        <mxCell id="Room-cap" value="Room" style="rounded=0;fillColor=#ede7f6;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="360" height="35"/>
+        </mxCell>
+        <mxCell id="Room-fields" value="&lt;div style=&quot;line-height:20px&quot;&gt;− id: String&lt;br&gt;− name: String&lt;br&gt;− type: String&lt;br&gt;− capacity: int&lt;br&gt;− unavailableSlots: List&amp;lt;TimeSlot&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="360" height="112"/>
+        </mxCell>
+        <mxCell id="Room-ops" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ isSuitableFor(Session): boolean&lt;br&gt;+ isAvailable(TimeSlot): boolean&lt;br&gt;+ getType(): String&lt;br&gt;+ getCapacity(): int&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=17;fontFamily=Arial;fontColor=#193850;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="147" width="360" height="92"/>
+        </mxCell>
+        <mxCell id="link1" source="Main" target="DataLoader" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0;exitY=0.3311036789297659;entryX=1;entryY=0.3548387096774194;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link2" source="Main" target="ReportGenerator" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=1;exitY=0.3311036789297659;entryX=0;entryY=0.3103448275862069;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link3" source="DataLoader" target="SpecialRequest" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link4" source="Main" target="Timetable" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link5" source="Main" target="Scheduler" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.85;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="726" y="360"/>
+              <mxPoint x="1014" y="360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link6" source="ReportGenerator" target="Timetable" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=1;exitX=0.12;exitY=1;entryX=0.97;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="877.2" y="342"/>
+              <mxPoint x="769.2" y="342"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link7" source="Scheduler" target="Timetable" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=1;exitX=0;exitY=0.3793103448275862;entryX=1;entryY=0.4671814671814672;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link8" source="Scheduler" target="ConstraintChecker" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link9" source="SpecialRequest" target="Session" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=1;exitX=0.5;exitY=1;entryX=0.17;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="186" y="667"/>
+              <mxPoint x="481.2" y="667"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link10" source="Timetable" target="Session" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tag11" value="0..1" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="610.640625" y="644.8" width="38.71875" height="22.4"/>
+        </mxCell>
+        <mxCell id="tag12" value="0..*" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="611.9765625" y="674.8" width="36.046875" height="22.4"/>
+        </mxCell>
+        <mxCell id="link13" source="Course" target="Session" style="edgeStyle=none;rounded=0;html=0;endArrow=none;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=1;exitY=0.41160949868073876;entryX=0;entryY=0.3553530751708428;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tag14" value="1" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="367.546875" y="833.8" width="20.90625" height="22.4"/>
+        </mxCell>
+        <mxCell id="tag15" value="1..2" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="380.640625" y="864.8" width="38.71875" height="22.4"/>
+        </mxCell>
+        <mxCell id="link16" source="ConstraintChecker" target="Session" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=1;exitX=0;exitY=0.3355048859934853;entryX=1;entryY=0.3143507972665148;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link17" source="Course" target="Instructor" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tag18" value="0..*" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="198.9765625" y="1089.8" width="36.046875" height="22.4"/>
+        </mxCell>
+        <mxCell id="tag19" value="1" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="206.546875" y="1163.8" width="20.90625" height="22.4"/>
+        </mxCell>
+        <mxCell id="link20" source="Session" target="TimeSlot" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tag21" value="0..1" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="622.640625" y="1163.8" width="38.71875" height="22.4"/>
+        </mxCell>
+        <mxCell id="link22" source="Session" target="Room" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=1;exitY=0.88;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1014" y="1090.32"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tag23" value="0..1" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1026.640625" y="1163.8" width="38.71875" height="22.4"/>
+        </mxCell>
+        <mxCell id="link24" source="Instructor" target="TimeSlot" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=1;exitY=0.5799086757990868;entryX=0;entryY=0.5799086757990868;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="link25" source="Room" target="TimeSlot" style="edgeStyle=none;rounded=0;html=0;endArrow=open;endFill=0;endSize=10;strokeColor=#496780;strokeWidth=2.3;dashed=0;exitX=0;exitY=0.5313807531380753;entryX=1;entryY=0.5799086757990868;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tag26" value="0..*" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="370.9765625" y="1292.8" width="36.046875" height="22.4"/>
+        </mxCell>
+        <mxCell id="tag27" value="0..*" style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="788.9765625" y="1292.8" width="36.046875" height="22.4"/>
+        </mxCell>
+        <mxCell id="tag28" value="+ public      − private          Solid lines show associations. Dashed arrows show use.          Session links show assigned room and time." style="text;strokeColor=none;fillColor=#ffffff;fontColor=#36526b;fontSize=16;fontFamily=Arial;align=center;verticalAlign=middle;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="85.7890625" y="1459.8" width="1028.421875" height="22.4"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="details0" name="Service signatures">
+    <mxGraphModel page="1" pageScale="1" pageWidth="2020" pageHeight="2210" grid="1" gridSize="10" dx="2020" dy="2210" connect="1" arrows="1" math="0" shadow="0" guides="1" tooltips="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="Main" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="10" width="990" height="401"/>
+        </mxCell>
+        <mxCell id="Main-cap" value="Main" style="rounded=0;fillColor=#e1d5e7;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Main-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− scanner: Scanner&lt;br&gt;− dataLoader: DataLoader&lt;br&gt;− timetable: Timetable&lt;br&gt;− scheduler: Scheduler&lt;br&gt;− reportGenerator: ReportGenerator&lt;br&gt;− timetableGenerated: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="126"/>
+        </mxCell>
+        <mxCell id="Main-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Main()&lt;br&gt;+ main(String[]): void&lt;br&gt;+ runMenu(): void&lt;br&gt;− handleLoadData(): void&lt;br&gt;− handleGenerateTimetable(): void&lt;br&gt;− handleViewByYear(): void&lt;br&gt;− handleModifySession(): void&lt;br&gt;− handleClassroomRequestEmail(): void&lt;br&gt;− isValidWeekday(String): boolean&lt;br&gt;− normalizeWeekday(String): String&lt;br&gt;− checkTimetableReady(): boolean&lt;br&gt;− printMenu(): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Main" vertex="1">
+          <mxGeometry as="geometry" x="0" y="161" width="990" height="240"/>
+        </mxCell>
+        <mxCell id="DataLoader" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="10" width="990" height="705"/>
+        </mxCell>
+        <mxCell id="DataLoader-cap" value="DataLoader" style="rounded=0;fillColor=#d5e8d4;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="DataLoader-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− warnings: List&amp;lt;String&amp;gt;&lt;br&gt;− instructors: List&amp;lt;Instructor&amp;gt;&lt;br&gt;− rooms: List&amp;lt;Room&amp;gt;&lt;br&gt;− courses: List&amp;lt;Course&amp;gt;&lt;br&gt;− requests: List&amp;lt;SpecialRequest&amp;gt;&lt;br&gt;− instructorMap: Map&amp;lt;String, Instructor&amp;gt;&lt;br&gt;− roomMap: Map&amp;lt;String, Room&amp;gt;&lt;br&gt;− courseMap: Map&amp;lt;String, Course&amp;gt;&lt;br&gt;− dataLoaded: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="183"/>
+        </mxCell>
+        <mxCell id="DataLoader-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ DataLoader()&lt;br&gt;+ loadInputData(): void&lt;br&gt;+ loadInputData(String, String, String, String): void&lt;br&gt;+ loadInstructors(String): List&amp;lt;Instructor&amp;gt;&lt;br&gt;+ loadRooms(String): List&amp;lt;Room&amp;gt;&lt;br&gt;+ loadCourses(String): List&amp;lt;Course&amp;gt;&lt;br&gt;+ loadRequests(String): List&amp;lt;SpecialRequest&amp;gt;&lt;br&gt;+ buildSessionsWithRequests(): List&amp;lt;Session&amp;gt;&lt;br&gt;− parseAndAddSlots(String, Instructor, boolean, String, int): void&lt;br&gt;− parseAndAddRoomSlots(String, Room, String, int): void&lt;br&gt;− parseAvailabilitySlot(String): TimeSlot&lt;br&gt;− parseFixedTimeSlot(String): TimeSlot&lt;br&gt;− parseTimeRangeOrSingleHour(String, String, boolean): TimeSlot&lt;br&gt;− parseHour(String): int&lt;br&gt;− normalizeWeekday(String): String&lt;br&gt;− isValidRoomType(String): boolean&lt;br&gt;− isHeaderLine(String, String...): boolean&lt;br&gt;− extractBaseCourseCode(String): String&lt;br&gt;− resolveDataDir(): String&lt;br&gt;+ getWarnings(): List&amp;lt;String&amp;gt;&lt;br&gt;+ getInstructors(): List&amp;lt;Instructor&amp;gt;&lt;br&gt;+ getRooms(): List&amp;lt;Room&amp;gt;&lt;br&gt;+ getCourses(): List&amp;lt;Course&amp;gt;&lt;br&gt;+ getRequests(): List&amp;lt;SpecialRequest&amp;gt;&lt;br&gt;+ isDataLoaded(): boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="DataLoader" vertex="1">
+          <mxGeometry as="geometry" x="0" y="218" width="990" height="487"/>
+        </mxCell>
+        <mxCell id="Scheduler" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="740" width="990" height="230"/>
+        </mxCell>
+        <mxCell id="Scheduler-cap" value="Scheduler" style="rounded=0;fillColor=#f9f7ed;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Scheduler-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− constraintChecker: ConstraintChecker&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="31"/>
+        </mxCell>
+        <mxCell id="Scheduler-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Scheduler(ConstraintChecker)&lt;br&gt;+ generateTimetable(List&amp;lt;Session&amp;gt;, List&amp;lt;Room&amp;gt;): Timetable&lt;br&gt;+ tryAssignSession(Session, List&amp;lt;Room&amp;gt;, Timetable): boolean&lt;br&gt;+ modifyAssignment(Session, TimeSlot, Room, Timetable): boolean&lt;br&gt;+ updateSoftWarnings(Timetable): void&lt;br&gt;− addGapWarnings(Timetable): void&lt;br&gt;− canMoveEarlier(Session, int, Timetable): boolean&lt;br&gt;+ removeAssignment(Session, Timetable): boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Scheduler" vertex="1">
+          <mxGeometry as="geometry" x="0" y="66" width="990" height="164"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="740" width="990" height="370"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker-cap" value="ConstraintChecker" style="rounded=0;fillColor=#e1f5fe;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="ConstraintChecker" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="ConstraintChecker-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ checkAllHardConstraints(Session, TimeSlot, Room, Timetable): boolean&lt;br&gt;+ checkInstructorConflict(Session, TimeSlot, Timetable): boolean&lt;br&gt;+ checkRoomConflict(Session, TimeSlot, Room, Timetable): boolean&lt;br&gt;+ checkYearGroupConflict(Session, TimeSlot, Timetable): boolean&lt;br&gt;+ checkWorkingHours(TimeSlot): boolean&lt;br&gt;+ checkRoomCapacity(Session, Room): boolean&lt;br&gt;+ checkRoomType(Session, Room): boolean&lt;br&gt;+ checkInstructorAvailability(Session, TimeSlot): boolean&lt;br&gt;+ checkFixedTime(Session, TimeSlot): boolean&lt;br&gt;+ checkRoomAvailability(Room, TimeSlot): boolean&lt;br&gt;+ checkInstructorPreference(Session): boolean&lt;br&gt;− dayIndex(String): int&lt;br&gt;+ checkTheoryBeforeLab(Session, Session): boolean&lt;br&gt;+ checkConsecutiveSessions(Session, Session): boolean&lt;br&gt;+ getGapHours(Session, Session): int&lt;br&gt;+ getTimeProblem(Session, TimeSlot, Timetable): String&lt;br&gt;+ getRoomProblem(Session, TimeSlot, Room, Timetable): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="ConstraintChecker" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="335"/>
+        </mxCell>
+        <mxCell id="ReportGenerator" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="1470" width="990" height="382"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-cap" value="ReportGenerator" style="rounded=0;fillColor=#f8cecc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− DAYS: String[]&lt;br&gt;− outputDir: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="50"/>
+        </mxCell>
+        <mxCell id="ReportGenerator-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ ReportGenerator()&lt;br&gt;+ ReportGenerator(String)&lt;br&gt;+ generateTimetableAndConflictReport(Timetable): void&lt;br&gt;+ printYearTimetable(Timetable, int): void&lt;br&gt;+ printAllScheduled(Timetable): void&lt;br&gt;+ printUnscheduledAndWarnings(Timetable): void&lt;br&gt;+ generateClassroomRequestEmail(Session): String&lt;br&gt;+ saveEmailToFile(String, String): void&lt;br&gt;+ saveTimetableToFile(Timetable, String): void&lt;br&gt;− buildYearTimetableText(Timetable, int): String&lt;br&gt;− buildAllScheduledText(Timetable): String&lt;br&gt;− buildUnscheduledAndWarningsText(Timetable): String&lt;br&gt;− sortSessionsByTime(List&amp;lt;Session&amp;gt;): void&lt;br&gt;− dayIndex(String): int&lt;br&gt;− truncate(String, int): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="ReportGenerator" vertex="1">
+          <mxGeometry as="geometry" x="0" y="85" width="990" height="297"/>
+        </mxCell>
+        <mxCell id="Timetable" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="1470" width="990" height="268"/>
+        </mxCell>
+        <mxCell id="Timetable-cap" value="Timetable" style="rounded=0;fillColor=#dae8fc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Timetable-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− scheduledSessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− unscheduledSessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− softWarnings: List&amp;lt;String&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="69"/>
+        </mxCell>
+        <mxCell id="Timetable-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Timetable()&lt;br&gt;+ addScheduledSession(Session): void&lt;br&gt;+ addUnscheduledSession(Session): void&lt;br&gt;+ addSoftWarning(String): void&lt;br&gt;+ getScheduledSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getUnscheduledSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getSoftWarnings(): List&amp;lt;String&amp;gt;&lt;br&gt;+ removeAssignment(Session): boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Timetable" vertex="1">
+          <mxGeometry as="geometry" x="0" y="104" width="990" height="164"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="details1" name="Model signatures">
+    <mxGraphModel page="1" pageScale="1" pageWidth="2020" pageHeight="2210" grid="1" gridSize="10" dx="2020" dy="2210" connect="1" arrows="1" math="0" shadow="0" guides="1" tooltips="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="Session" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="10" width="990" height="667"/>
+        </mxCell>
+        <mxCell id="Session-cap" value="Session" style="rounded=0;fillColor=#e0f7fa;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Session-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− sessionId: String&lt;br&gt;− course: Course&lt;br&gt;− kind: String&lt;br&gt;− durationHours: int&lt;br&gt;− assignedSlot: TimeSlot&lt;br&gt;− assignedRoom: Room&lt;br&gt;− fixedSlot: TimeSlot&lt;br&gt;− requiredRoomId: String&lt;br&gt;− unscheduledReason: String&lt;br&gt;− problemType: String&lt;br&gt;− requestConflict: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="221"/>
+        </mxCell>
+        <mxCell id="Session-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Session(String, Course, String, int)&lt;br&gt;+ isScheduled(): boolean&lt;br&gt;+ assign(TimeSlot, Room): void&lt;br&gt;+ unassign(): void&lt;br&gt;+ hasFixedTime(): boolean&lt;br&gt;+ hasSpecificRoom(): boolean&lt;br&gt;+ setUnscheduledInfo(String, String): void&lt;br&gt;+ getSessionId(): String&lt;br&gt;+ getCourse(): Course&lt;br&gt;+ getKind(): String&lt;br&gt;+ getAssignedSlot(): TimeSlot&lt;br&gt;+ getDurationHours(): int&lt;br&gt;+ getAssignedRoom(): Room&lt;br&gt;+ getFixedSlot(): TimeSlot&lt;br&gt;+ getRequiredRoomId(): String&lt;br&gt;+ getUnscheduledReason(): String&lt;br&gt;+ getProblemType(): String&lt;br&gt;+ getRequestConflict(): String&lt;br&gt;+ setRequestConflict(String): void&lt;br&gt;+ setFixedSlot(TimeSlot): void&lt;br&gt;+ setRequiredRoomId(String): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Session" vertex="1">
+          <mxGeometry as="geometry" x="0" y="256" width="990" height="411"/>
+        </mxCell>
+        <mxCell id="Course" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="10" width="990" height="515"/>
+        </mxCell>
+        <mxCell id="Course-cap" value="Course" style="rounded=0;fillColor=#ffe6cc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Course-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− code: String&lt;br&gt;− title: String&lt;br&gt;− yearGroup: int&lt;br&gt;− instructor: Instructor&lt;br&gt;− theoryHours: int&lt;br&gt;− labHours: int&lt;br&gt;− studentCount: int&lt;br&gt;− requiredRoomType: String&lt;br&gt;− sessions: List&amp;lt;Session&amp;gt;&lt;br&gt;− labBeforeTheoryAllowed: boolean&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="202"/>
+        </mxCell>
+        <mxCell id="Course-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Course(String, String, int, Instructor, int, int, int, String)&lt;br&gt;+ Course(String, String, int, Instructor, int, int, int)&lt;br&gt;+ createTheoryAndLabSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getSessions(): List&amp;lt;Session&amp;gt;&lt;br&gt;+ getCode(): String&lt;br&gt;+ getTitle(): String&lt;br&gt;+ getYearGroup(): int&lt;br&gt;+ getStudentCount(): int&lt;br&gt;+ getInstructor(): Instructor&lt;br&gt;+ getTheoryHours(): int&lt;br&gt;+ getLabHours(): int&lt;br&gt;+ getRequiredRoomType(): String&lt;br&gt;+ isLabBeforeTheoryAllowed(): boolean&lt;br&gt;+ setLabBeforeTheoryAllowed(boolean): void&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Course" vertex="1">
+          <mxGeometry as="geometry" x="0" y="237" width="990" height="278"/>
+        </mxCell>
+        <mxCell id="SpecialRequest" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="740" width="990" height="344"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-cap" value="SpecialRequest" style="rounded=0;fillColor=#fff2cc;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− courseCode: String&lt;br&gt;− requestType: String&lt;br&gt;− mandatory: boolean&lt;br&gt;− targetSlot: TimeSlot&lt;br&gt;− targetRoomId: String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="107"/>
+        </mxCell>
+        <mxCell id="SpecialRequest-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ SpecialRequest(String, String, boolean, TimeSlot, String)&lt;br&gt;+ applyToSession(Session): boolean&lt;br&gt;+ applyToSessions(List&amp;lt;Session&amp;gt;, List&amp;lt;Room&amp;gt;): boolean&lt;br&gt;− findRoomById(List&amp;lt;Room&amp;gt;, String): Room&lt;br&gt;+ isMandatory(): boolean&lt;br&gt;+ getCourseCode(): String&lt;br&gt;+ getRequestType(): String&lt;br&gt;+ getTargetSlot(): TimeSlot&lt;br&gt;+ getTargetRoomId(): String&lt;br&gt;+ toString(): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="SpecialRequest" vertex="1">
+          <mxGeometry as="geometry" x="0" y="142" width="990" height="202"/>
+        </mxCell>
+        <mxCell id="Room" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="740" width="990" height="401"/>
+        </mxCell>
+        <mxCell id="Room-cap" value="Room" style="rounded=0;fillColor=#ede7f6;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Room-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− id: String&lt;br&gt;− name: String&lt;br&gt;− type: String&lt;br&gt;− capacity: int&lt;br&gt;− unavailableSlots: List&amp;lt;TimeSlot&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="107"/>
+        </mxCell>
+        <mxCell id="Room-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Room(String, String, int)&lt;br&gt;+ Room(String, String, String, int)&lt;br&gt;+ Room(String, String, int, List&amp;lt;TimeSlot&amp;gt;)&lt;br&gt;+ Room(String, String, String, int, List&amp;lt;TimeSlot&amp;gt;)&lt;br&gt;+ isSuitableFor(Session): boolean&lt;br&gt;+ isAvailable(TimeSlot): boolean&lt;br&gt;+ addUnavailableSlot(TimeSlot): void&lt;br&gt;+ getId(): String&lt;br&gt;+ getName(): String&lt;br&gt;+ getType(): String&lt;br&gt;+ getCapacity(): int&lt;br&gt;+ getUnavailableSlots(): List&amp;lt;TimeSlot&amp;gt;&lt;br&gt;+ toString(): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Room" vertex="1">
+          <mxGeometry as="geometry" x="0" y="142" width="990" height="259"/>
+        </mxCell>
+        <mxCell id="Instructor" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="10" y="1470" width="990" height="325"/>
+        </mxCell>
+        <mxCell id="Instructor-cap" value="Instructor" style="rounded=0;fillColor=#d5e8d4;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="Instructor-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− id: String&lt;br&gt;− name: String&lt;br&gt;− unavailableSlots: List&amp;lt;TimeSlot&amp;gt;&lt;br&gt;− preferredSlots: List&amp;lt;TimeSlot&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="88"/>
+        </mxCell>
+        <mxCell id="Instructor-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ Instructor(String, String)&lt;br&gt;+ Instructor(String, String, List&amp;lt;TimeSlot&amp;gt;, List&amp;lt;TimeSlot&amp;gt;)&lt;br&gt;+ isAvailable(TimeSlot): boolean&lt;br&gt;+ prefers(TimeSlot): boolean&lt;br&gt;+ addUnavailableSlot(TimeSlot): void&lt;br&gt;+ addPreferredSlot(TimeSlot): void&lt;br&gt;+ getId(): String&lt;br&gt;+ getName(): String&lt;br&gt;+ getUnavailableSlots(): List&amp;lt;TimeSlot&amp;gt;&lt;br&gt;+ getPreferredSlots(): List&amp;lt;TimeSlot&amp;gt;&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="Instructor" vertex="1">
+          <mxGeometry as="geometry" x="0" y="123" width="990" height="202"/>
+        </mxCell>
+        <mxCell id="TimeSlot" value="" style="group;container=1;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1020" y="1470" width="990" height="268"/>
+        </mxCell>
+        <mxCell id="TimeSlot-cap" value="TimeSlot" style="rounded=0;fillColor=#ffebee;strokeColor=#557691;fontSize=20;fontStyle=1;fontColor=#193850;fontFamily=Arial;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="990" height="35"/>
+        </mxCell>
+        <mxCell id="TimeSlot-fields" value="&lt;div style=&quot;line-height:19px&quot;&gt;− day: String&lt;br&gt;− startHour: int&lt;br&gt;− duration: int&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="35" width="990" height="69"/>
+        </mxCell>
+        <mxCell id="TimeSlot-ops" value="&lt;div style=&quot;line-height:19px&quot;&gt;+ TimeSlot(String, int, int)&lt;br&gt;+ overlapsWith(TimeSlot): boolean&lt;br&gt;+ isWithinWorkingHours(): boolean&lt;br&gt;+ getDay(): String&lt;br&gt;+ getStartHour(): int&lt;br&gt;+ getEndHour(): int&lt;br&gt;+ getDuration(): int&lt;br&gt;+ toString(): String&lt;/div&gt;" style="rounded=0;fillColor=#ffffff;strokeColor=#557691;whiteSpace=nowrap;html=1;verticalAlign=top;align=left;spacing=0;spacingLeft=8;spacingTop=5;fontSize=16;fontFamily=Arial;fontColor=#193850;" parent="TimeSlot" vertex="1">
+          <mxGeometry as="geometry" x="0" y="104" width="990" height="164"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
