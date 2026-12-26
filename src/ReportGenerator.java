@@ -152,9 +152,9 @@ public class ReportGenerator {
             return sb.toString();
         }
 
-        sb.append(String.format("%-12s | %-15s | %-15s | %-15s | %-15s | %-15s%n",
+        sb.append(String.format("%-12s | %-16s | %-16s | %-16s | %-16s | %-16s%n",
                 "Time", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"));
-        sb.append("-------------+-----------------+-----------------+-----------------+-----------------+-----------------\n");
+        sb.append("-------------+------------------+------------------+------------------+------------------+------------------\n");
 
         for (int hour = 9; hour < 17; hour++) {
             String timeLabel = String.format("%02d:00-%02d:00", hour, hour + 1);
@@ -172,7 +172,7 @@ public class ReportGenerator {
                     }
                 }
             }
-            sb.append(String.format("%-12s | %-15s | %-15s | %-15s | %-15s | %-15s%n",
+            sb.append(String.format("%-12s | %-16s | %-16s | %-16s | %-16s | %-16s%n",
                     timeLabel, cols[0], cols[1], cols[2], cols[3], cols[4]));
         }
 
@@ -181,7 +181,7 @@ public class ReportGenerator {
         for (Session s : yearSessions) {
             Course c = s.getCourse();
             Room r = s.getAssignedRoom();
-            sb.append(String.format("  - %-10s | %-22s | %-14s | %-20s | Room: %s (%s)%n",
+            sb.append(String.format("  - %-10s | %-38s | %-14s | %-21s | Room: %s (%s)%n",
                     s.getSessionId(),
                     c.getTitle(),
                     c.getInstructor().getName(),
