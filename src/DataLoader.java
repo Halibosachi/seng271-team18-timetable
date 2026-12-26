@@ -494,7 +494,7 @@ public class DataLoader {
     }
 
     private TimeSlot parseFixedTimeSlot(String raw) {
-        String[] parts = raw.trim().split("\\s+");
+        String[] parts = raw.trim().split("\\s+", 2);
         if (parts.length < 2) {
             return null;
         }
@@ -508,14 +508,14 @@ public class DataLoader {
     private TimeSlot parseTimeRangeOrSingleHour(String day, String timePart, boolean allowZeroDuration) {
         try {
             if (timePart.contains("-")) {
-                String[] bounds = timePart.split("-");
+                String[] bounds = timePart.split("-", -1);
                 if (bounds.length != 2) {
                     return null;
                 }
                 int start = parseHour(bounds[0]);
                 int end = parseHour(bounds[1]);
                 int duration = end - start;
-                if (start < 0 || end <= start) {
+                if (start < 0 || end > 23 || end <= start) {
                     return null;
                 }
                 return new TimeSlot(day, start, duration);
