@@ -32,6 +32,21 @@ public class SpecialRequest {
                     ? targetSlot.getDuration()
                     : session.getDurationHours();
             TimeSlot resolvedSlot = new TimeSlot(targetSlot.getDay(), targetSlot.getStartHour(), duration);
+
+            TimeSlot existing = session.getFixedSlot();
+
+            if (existing != null) {
+                boolean sameTime = existing.getDay().equalsIgnoreCase(resolvedSlot.getDay())
+                                && existing.getStartHour() == resolvedSlot.getStartHour()
+                                && existing.getDuration() == resolvedSlot.getDuration();
+
+                if (!sameTime) {
+                    session.setRequestConflict("Conflicting FIXED_TIME requests: " + existing + " and " + resolvedSlot);
+                }    
+
+                return sameTime;
+            }
+
             session.setFixedSlot(resolvedSlot);
             return true;
         }
@@ -40,6 +55,17 @@ public class SpecialRequest {
             if (targetRoomId == null || targetRoomId.isEmpty()) {
                 return false;
             }
+
+            if (session.hasSpecificRoom()) {
+                String existing = session.getRequiredRoomId();
+                boolean sameRoom = existing.equalsIgnoreCase(targetRoomId);
+
+                if (!sameRoom) {
+                    session.setRequestConflict("Conflicting SPECIFIC_ROOM requests: " + existing + " and " + targetRoomId);
+                }
+                return sameRoom;
+            }
+
             session.setRequiredRoomId(targetRoomId);
             return true;
         }

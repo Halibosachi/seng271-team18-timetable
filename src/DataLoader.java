@@ -418,7 +418,12 @@ public class DataLoader {
                     ||  "LAB_BEFORE_THEORY".equalsIgnoreCase(req.getRequestType())) {
                 boolean applied = req.applyToSessions(allSessions, rooms);
                 if (!applied) {
-                    warnings.add("Could not apply special request: " + req);
+                    String warning = "Could not apply special request: " + req;
+
+                    if (!warnings.contains(warning)) {
+                        warnings.add(warning);
+                    }
+                   
                 }
             }
         }

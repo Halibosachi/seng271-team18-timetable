@@ -42,6 +42,11 @@ public class Scheduler {
     }
 
     public boolean tryAssignSession(Session session, List<Room> rooms, Timetable timetable) {
+
+        if (session.getRequestConflict() != null) {
+            session.setUnscheduledInfo(session.getRequestConflict(), "CONSTRAINT");
+            return false;
+        }
         
         List<TimeSlot> candidateSlots = new ArrayList<>();
 

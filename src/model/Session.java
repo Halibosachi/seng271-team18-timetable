@@ -11,6 +11,7 @@ public class Session {
     private String requiredRoomId;
     private String unscheduledReason;
     private String problemType;
+    private String requestConflict;
 
     public Session(String sessionId, Course course, String kind, int durationHours) {
         this.sessionId = sessionId;
@@ -88,11 +89,19 @@ public class Session {
         return problemType;
     }
 
+    public String getRequestConflict() {
+        return requestConflict;
+    }
+
     public void setFixedSlot(TimeSlot slot) {
         fixedSlot = slot;
     }
 
     public void setRequiredRoomId(String roomId) {
         requiredRoomId = roomId;
+    }
+
+    public void setRequestConflict(String reason) {
+        requestConflict = reason;
     }
 }
