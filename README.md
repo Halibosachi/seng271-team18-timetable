@@ -2,6 +2,8 @@
 
 A Java console application for department coordinators. It builds a weekly timetable for four year groups and explains why a session could not be scheduled.
 
+**[Watch Demo Video (4 min 51 sec)](docs/SENG271-Team18-Demo-Final.mp4)**
+
 [Code v6 release](https://github.com/Halibosachi/seng271-team18-timetable/releases/tag/code-v6) · [Final project report](docs/Final-Project-Report.pdf) · [Test results](docs/testing/Test-Results.pdf) · [Sample timetable](output/timetable.txt)
 
 ## Team 18
